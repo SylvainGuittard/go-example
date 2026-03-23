@@ -1,0 +1,137 @@
+# Upsun configuration, generated using AI at: 2026-03-23T10:08:15.528Z
+# AI can make mistakes. Please modify this file to suit your needs.
+applications:
+  appengine-hello:
+    type: golang:1.25
+    source:
+      root: appengine-hello
+    hooks:
+      build: |
+        set -ex
+        go build -o appengine-hello ./...
+    web:
+      commands:
+        start: ./appengine-hello --port=$PORT
+      locations:
+        /:
+          root: static
+          passthru: true
+          index: [index.html]
+
+  hello:
+    type: golang:1.25
+    source:
+      root: hello
+    hooks:
+      build: |
+        set -ex
+        go build -o hello ./...
+    web:
+      commands:
+        start: ./hello --port=$PORT
+
+  helloserver:
+    type: golang:1.25
+    source:
+      root: helloserver
+    hooks:
+      build: |
+        set -ex
+        go build -o helloserver ./...
+    web:
+      commands:
+        start: ./helloserver --port=$PORT
+
+  outyet:
+    type: golang:1.25
+    source:
+      root: outyet
+    hooks:
+      build: |
+        set -ex
+        go build -o outyet ./...
+    web:
+      commands:
+        start: ./outyet --port=$PORT
+      locations:
+        /:
+          root: public
+          passthru: true
+          index: [index.html]
+
+  ragserver:
+    type: golang:1.25
+    source:
+      root: ragserver/ragserver
+    hooks:
+      build: |
+        set -ex
+        go build -o ragserver ./...
+    web:
+      commands:
+        start: ./ragserver --port=$PORT
+
+  ragserver-genkit:
+    type: golang:1.25
+    source:
+      root: ragserver/ragserver-genkit
+    hooks:
+      build: |
+        set -ex
+        go build -o ragserver-genkit ./...
+    web:
+      commands:
+        start: ./ragserver-genkit --port=$PORT
+
+  ragserver-langchaingo:
+    type: golang:1.25
+    source:
+      root: ragserver/ragserver-langchaingo
+    hooks:
+      build: |
+        set -ex
+        go build -o ragserver-langchaingo ./...
+    web:
+      commands:
+        start: ./ragserver-langchaingo --port=$PORT
+
+  gotypes:
+    type: golang:1.25
+    source:
+      root: gotypes
+    hooks:
+      build: |
+        set -ex
+        make all
+    web:
+      commands:
+        start: sleep infinity
+
+  slog-handler-guide:
+    type: golang:1.25
+    source:
+      root: slog-handler-guide
+    hooks:
+      build: |
+        set -ex
+        make all
+    web:
+      commands:
+        start: sleep infinity
+
+  template:
+    type: golang:1.25
+    source:
+      root: template
+    hooks:
+      build: |
+        set -ex
+        go build -o template ./...
+    web:
+      commands:
+        start: ./template --port=$PORT
+
+routes:
+  https://{default}/:
+    type: upstream
+    upstream: appengine-hello:http
