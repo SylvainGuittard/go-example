@@ -1,0 +1,25 @@
+applications:
+  helloserver:
+    source:
+      root: "/"
+    type: "golang:1.23"
+    web:
+      commands:
+        start: ./helloserver
+      locations:
+        "/":
+          passthru: true
+    build:
+      flavor: none
+    hooks:
+      build: |
+        set -eux
+        go build -o helloserver ./helloserver
+
+routes:
+  "https://{default}/":
+    type: upstream
+    upstream: "helloserver:http"
+  "https://www.{default}/":
+    type: redirect
+    to: "https://{default}/"
