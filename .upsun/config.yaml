@@ -1,7 +1,7 @@
 applications:
   helloserver:
     source:
-      root: "/"
+      root: "/helloserver"
     type: "golang:1.23"
     web:
       commands:
@@ -14,7 +14,7 @@ applications:
     hooks:
       build: |
         set -eux
-        go build -o helloserver ./helloserver
+        go build -o helloserver .
 
 routes:
   "https://{default}/":
