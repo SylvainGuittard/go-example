@@ -5,7 +5,7 @@ applications:
     type: "golang:1.23"
     web:
       commands:
-        start: ./helloserver
+        start: ./helloserver -addr 0.0.0.0:$PORT
       locations:
         "/":
           passthru: true
